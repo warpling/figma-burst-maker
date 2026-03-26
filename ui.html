@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #2c2c2c;
+    color: #e0e0e0;
+    padding: 16px;
+    font-size: 12px;
+  }
+  h1 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #fff;
+  }
+  .control {
+    margin-bottom: 10px;
+  }
+  .control label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  .control label span.value {
+    color: #999;
+    font-variant-numeric: tabular-nums;
+    min-width: 40px;
+    text-align: right;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 6px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: #444;
+    border-radius: 3px;
+    outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #0d99ff;
+    cursor: pointer;
+  }
+  .section {
+    border-top: 1px solid #444;
+    padding-top: 12px;
+    margin-top: 12px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .toggle-row input[type="checkbox"] {
+    accent-color: #0d99ff;
+    width: 14px;
+    height: 14px;
+  }
+  .color-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .color-row input[type="color"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 32px;
+    height: 32px;
+    border: 2px solid #555;
+    border-radius: 6px;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+  }
+  .color-row input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+  .color-row input[type="color"]::-webkit-color-swatch {
+    border: none;
+    border-radius: 4px;
+  }
+  .buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  button {
+    flex: 1;
+    padding: 10px 0;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  button:hover { opacity: 0.85; }
+  button:active { opacity: 0.7; }
+  .btn-primary {
+    background: #0d99ff;
+    color: #fff;
+  }
+  .btn-secondary {
+    background: #444;
+    color: #e0e0e0;
+  }
+  .disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+  <h1>Soft Starburst</h1>
+
+  <div class="control">
+    <label><span>Points</span><span class="value" id="pointsVal">12</span></label>
+    <input type="range" id="points" min="3" max="32" step="1" value="12">
+  </div>
+
+  <div class="control">
+    <label><span>Outer Radius</span><span class="value" id="outerRadiusVal">200</span></label>
+    <input type="range" id="outerRadius" min="50" max="500" step="1" value="200">
+  </div>
+
+  <div class="control">
+    <label><span>Inner Radius</span><span class="value" id="innerRadiusVal">100</span></label>
+    <input type="range" id="innerRadius" min="10" max="400" step="1" value="100">
+  </div>
+
+  <div class="control">
+    <label><span>Softness</span><span class="value" id="softnessVal">0.60</span></label>
+    <input type="range" id="softness" min="0" max="1" step="0.01" value="0.6">
+  </div>
+
+  <div class="control">
+    <label><span>Rotation</span><span class="value" id="rotationVal">0°</span></label>
+    <input type="range" id="rotation" min="0" max="360" step="1" value="0">
+  </div>
+
+  <div class="section">
+    <div class="toggle-row">
+      <input type="checkbox" id="alternating">
+      <label for="alternating">Alternating Points</label>
+    </div>
+    <div id="alternatingGroup">
+      <div class="control" id="altDepthGroup">
+        <label><span>Alternate Depth</span><span class="value" id="alternateDepthVal">0.80</span></label>
+        <input type="range" id="alternateDepth" min="0" max="2" step="0.01" value="0.8">
+      </div>
+      <div class="toggle-row" id="flareToggleGroup" style="margin-top: 8px;">
+        <input type="checkbox" id="flare">
+        <label for="flare">Flare Alternate Tips</label>
+      </div>
+      <div id="flareGroup">
+        <div class="control" id="flareRadiusGroup">
+          <label><span>Flare Radius</span><span class="value" id="flareRadiusVal">1.30</span></label>
+          <input type="range" id="flareRadius" min="1" max="10" step="0.01" value="1.3">
+        </div>
+        <div class="control" id="flareWidthGroup">
+          <label><span>Flare Width</span><span class="value" id="flareWidthVal">0.50</span></label>
+          <input type="range" id="flareWidth" min="0" max="1" step="0.01" value="0.5">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="color-row">
+      <input type="color" id="color" value="#FFD600">
+      <span>Fill Color</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="control">
+      <label><span>Jitter Amount</span><span class="value" id="jitterVal">0.00</span></label>
+      <input type="range" id="jitter" min="0" max="1" step="0.01" value="0">
+    </div>
+    <button class="btn-secondary" id="randomizeBtn" style="width:100%; margin-bottom: 8px;">Re-roll Jitter</button>
+  </div>
+
+  <div class="buttons">
+    <button class="btn-primary" id="createBtn">Create Shape</button>
+  </div>
+
+<script>
+  const ids = ['points', 'outerRadius', 'innerRadius', 'softness', 'rotation', 'alternating', 'alternateDepth', 'flare', 'flareRadius', 'flareWidth', 'jitter', 'color'];
+  const els = {};
+  ids.forEach(id => { els[id] = document.getElementById(id); });
+
+  let randomSeeds = []; // raw ±0.5 values, scaled by jitter amount when sent
+  let debounceTimer = null;
+
+  function updateDisplay() {
+    document.getElementById('pointsVal').textContent = els.points.value;
+    document.getElementById('outerRadiusVal').textContent = els.outerRadius.value;
+    document.getElementById('innerRadiusVal').textContent = els.innerRadius.value;
+    document.getElementById('softnessVal').textContent = parseFloat(els.softness.value).toFixed(2);
+    document.getElementById('rotationVal').textContent = els.rotation.value + '\u00B0';
+    document.getElementById('alternateDepthVal').textContent = parseFloat(els.alternateDepth.value).toFixed(2);
+    document.getElementById('flareRadiusVal').textContent = parseFloat(els.flareRadius.value).toFixed(2);
+    document.getElementById('flareWidthVal').textContent = parseFloat(els.flareWidth.value).toFixed(2);
+    document.getElementById('jitterVal').textContent = parseFloat(els.jitter.value).toFixed(2);
+
+    const altOn = els.alternating.checked;
+    const flareOn = altOn && els.flare.checked;
+
+    const alternatingGroup = document.getElementById('alternatingGroup');
+    if (altOn) {
+      alternatingGroup.classList.remove('disabled');
+    } else {
+      alternatingGroup.classList.add('disabled');
+    }
+
+    const flareGroup = document.getElementById('flareGroup');
+    if (flareOn) {
+      flareGroup.classList.remove('disabled');
+    } else {
+      flareGroup.classList.add('disabled');
+    }
+  }
+
+  function getParams() {
+    const innerR = Math.min(parseInt(els.innerRadius.value), parseInt(els.outerRadius.value) - 10);
+    return {
+      numPoints: parseInt(els.points.value),
+      outerRadius: parseInt(els.outerRadius.value),
+      innerRadius: innerR,
+      softness: parseFloat(els.softness.value),
+      rotation: parseInt(els.rotation.value),
+      alternating: els.alternating.checked,
+      alternateDepth: parseFloat(els.alternateDepth.value),
+      flare: els.flare.checked,
+      flareRadius: parseFloat(els.flareRadius.value),
+      flareWidth: parseFloat(els.flareWidth.value),
+      color: els.color.value,
+      randomOffsets: randomSeeds.map(s => s * parseFloat(els.jitter.value))
+    };
+  }
+
+  function sendParams(type) {
+    parent.postMessage({ pluginMessage: { type: type || 'update-preview', params: getParams() } }, '*');
+  }
+
+  function debouncedSend() {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => sendParams('update-preview'), 30);
+  }
+
+  // Wire up all controls
+  function ensureSeeds() {
+    const n = parseInt(els.points.value) * 2;
+    if (randomSeeds.length !== n) {
+      randomSeeds = [];
+      for (let i = 0; i < n; i++) {
+        randomSeeds.push(Math.random() - 0.5);
+      }
+    }
+  }
+
+  ['points', 'outerRadius', 'innerRadius', 'softness', 'rotation', 'alternateDepth', 'flareRadius', 'flareWidth', 'jitter'].forEach(id => {
+    els[id].addEventListener('input', () => {
+      updateDisplay();
+      if (id === 'points') {
+        randomSeeds = [];
+      }
+      if (id === 'jitter') {
+        ensureSeeds();
+      }
+      debouncedSend();
+    });
+  });
+
+  els.alternating.addEventListener('change', () => {
+    updateDisplay();
+    debouncedSend();
+  });
+
+  els.flare.addEventListener('change', () => {
+    updateDisplay();
+    debouncedSend();
+  });
+
+  els.color.addEventListener('input', () => {
+    debouncedSend();
+  });
+
+  document.getElementById('randomizeBtn').addEventListener('click', () => {
+    const n = parseInt(els.points.value) * 2;
+    randomSeeds = [];
+    for (let i = 0; i < n; i++) {
+      randomSeeds.push(Math.random() - 0.5);
+    }
+    // If jitter is at 0, bump it up so the re-roll is visible
+    if (parseFloat(els.jitter.value) === 0) {
+      els.jitter.value = '0.3';
+      updateDisplay();
+    }
+    debouncedSend();
+  });
+
+  document.getElementById('createBtn').addEventListener('click', () => {
+    sendParams('create-shape');
+  });
+
+  // Initial state
+  updateDisplay();
+  // Send initial preview after a short delay to let the plugin scaffold set up
+  setTimeout(() => sendParams('update-preview'), 100);
+</script>
+</body>
+</html>

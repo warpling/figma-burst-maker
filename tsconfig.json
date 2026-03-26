@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ES2015",
+    "lib": ["ES2015"],
+    "module": "none",
+    "strict": true,
+    "typeRoots": ["./node_modules/@figma/plugin-typings", "./node_modules/@types"]
+  },
+  "include": ["code.ts"],
+  "files": ["node_modules/@figma/plugin-typings/index.d.ts"]
+}

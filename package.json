@@ -1,0 +1,13 @@
+{
+  "name": "figma-burst-maker",
+  "version": "1.0.0",
+  "description": "Figma plugin for generating soft starburst/sunburst vector shapes",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json --watch"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.123.0",
+    "typescript": "^5.0.0"
+  }
+}
